@@ -1,0 +1,105 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="MovieHub_WebForms.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Movie Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/style.css?v=20261202" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- TOP NAVBAR (MATCHING SCREENSHOT 1) -->
+        <header class="navbar">
+            <div class="nav-brand-wrap">
+                <a href="Default.aspx" class="brand-logo">
+                    🎬 <span>Movie Hub</span>
+                </a>
+            </div>
+
+            <nav class="nav-center-links">
+                <a href="Default.aspx" class='nav-link-item <%= Request.Url.AbsolutePath.EndsWith("Default.aspx", StringComparison.OrdinalIgnoreCase) || Request.Url.AbsolutePath.EndsWith("/") ? "active" : "" %>'>Home</a>
+                <a href="Movies.aspx" class='nav-link-item <%= Request.Url.AbsolutePath.EndsWith("Movies.aspx", StringComparison.OrdinalIgnoreCase) && string.IsNullOrEmpty(Request.QueryString["filter"]) ? "active" : "" %>'>Movies</a>
+                <a href="NewReleases.aspx" class='nav-link-item <%= Request.Url.AbsolutePath.EndsWith("NewReleases.aspx", StringComparison.OrdinalIgnoreCase) || Request.QueryString["filter"] == "new" ? "active" : "" %>'>New Releases</a>
+                <a href="Movies.aspx?filter=upcoming" class='nav-link-item <%= Request.QueryString["filter"] == "upcoming" ? "active" : "" %>'>Upcoming</a>
+            </nav>
+
+            <div class="nav-right-actions">
+                <a href="MyMovies.aspx" class="nav-link-item">My Movies</a>
+
+                <!-- LOGGED IN USER AVATAR BADGE -->
+                <asp:Panel ID="pnlUser" runat="server" Visible="false" style="display:flex; align-items:center; gap:12px;">
+                    <a href="Profile.aspx" class="nav-avatar-circle" title="My Profile">
+                        <asp:Literal ID="litAvatar" runat="server">RS</asp:Literal>
+                    </a>
+                    <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn-nav-logout" OnClick="btnLogout_Click" ToolTip="Log out">
+                        Logout
+                    </asp:LinkButton>
+                </asp:Panel>
+
+                <!-- GUEST VIEW -->
+                <asp:Panel ID="pnlGuest" runat="server" CssClass="nav-auth-wrap">
+                    <a href="Login.aspx" class="btn-nav-login">Sign In</a>
+                    <a href="Register.aspx" class="btn-nav-register">Sign Up</a>
+                </asp:Panel>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-wrapper">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- FOOTER (MATCHING SCREENSHOT 5) -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-col brand-col">
+                    <a href="Default.aspx" class="footer-brand-logo">
+                        🎬 <span>Movie Hub</span>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your one-stop destination for Hindi, English, South Indian and Regional movies. Watch, buy and enjoy the best of Indian and world cinema.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-col-title">NAVIGATION</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="Default.aspx">Home</a></li>
+                        <li><a href="Movies.aspx">Movies</a></li>
+                        <li><a href="NewReleases.aspx">New Releases</a></li>
+                        <li><a href="Movies.aspx?filter=upcoming">Upcoming</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-col-title">COMPANY</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="Default.aspx">About Us</a></li>
+                        <li><a href="Default.aspx">Contact</a></li>
+                        <li><a href="Default.aspx">Privacy Policy</a></li>
+                        <li><a href="Default.aspx">Terms of Use</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-col-title">GENRES</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="Movies.aspx?genre=Action">Action</a></li>
+                        <li><a href="Movies.aspx?genre=Drama">Drama</a></li>
+                        <li><a href="Movies.aspx?genre=Comedy">Comedy</a></li>
+                        <li><a href="Movies.aspx?genre=Thriller">Thriller</a></li>
+                        <li><a href="Movies.aspx?genre=Sci-Fi">Sci-Fi</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>
