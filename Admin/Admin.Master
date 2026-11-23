@@ -1,0 +1,183 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="MovieHub_WebForms.Admin.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - MovieHub Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet" type="text/css" />
+    <link href="../css/admin.css?v=20261018" rel="stylesheet" type="text/css" />
+    <style>
+        /* SIDEBAR ENHANCEMENTS MATCHING SCREENSHOT */
+        .admin-sidebar {
+            width: 240px;
+            background: #111113;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            padding: 24px 14px;
+        }
+
+        .sidebar-brand {
+            text-decoration: none;
+            padding: 0 8px 20px 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: block;
+        }
+
+        .sidebar-logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sidebar-badge {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777780;
+            display: block;
+            margin-top: 4px;
+            padding-left: 2px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            color: #a0a0a5;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .sidebar-link.active {
+            background: #e50914 !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
+        }
+
+        .sidebar-icon {
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+        }
+
+        .admin-main {
+            margin-left: 240px;
+            flex: 1;
+            padding: 32px 40px;
+            background: #0d0d0f;
+            min-height: 100vh;
+        }
+
+        .admin-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="AdminHead" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="admin-body">
+    <form id="form1" runat="server">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <a href="Dashboard.aspx" class="sidebar-brand">
+                <div class="sidebar-logo-text">
+                    <span>🎬</span>
+                    <span style="color:#ffffff;">Movie</span>
+                    <span style="color:#e50914;">Hub</span>
+                </div>
+                <span class="sidebar-badge">ADMIN PANEL</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="Dashboard.aspx" class='sidebar-link <%= Request.Url.AbsolutePath.EndsWith("Dashboard.aspx", StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'>
+                    <span class="sidebar-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="ManageMovies.aspx" class='sidebar-link <%= Request.Url.AbsolutePath.EndsWith("ManageMovies.aspx", StringComparison.OrdinalIgnoreCase) || Request.Url.AbsolutePath.EndsWith("AddEditMovie.aspx", StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'>
+                    <span class="sidebar-icon">🎬</span>
+                    Movies
+                </a>
+                <a href="ManageUsers.aspx" class='sidebar-link <%= Request.Url.AbsolutePath.EndsWith("ManageUsers.aspx", StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'>
+                    <span class="sidebar-icon">👥</span>
+                    Users
+                </a>
+                <a href="ManageReviews.aspx" class='sidebar-link <%= Request.Url.AbsolutePath.EndsWith("ManageReviews.aspx", StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'>
+                    <span class="sidebar-icon">⭐</span>
+                    Reviews
+                </a>
+                <a href="ManagePayments.aspx" class='sidebar-link <%= Request.Url.AbsolutePath.EndsWith("ManagePayments.aspx", StringComparison.OrdinalIgnoreCase) ? "active" : "" %>'>
+                    <span class="sidebar-icon">💳</span>
+                    Payments
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../Default.aspx" class="sidebar-link" style="color:#fbbf24;">
+                    <span class="sidebar-icon">🌐</span>
+                    View Website
+                </a>
+                <a href="../Logout.aspx" class="sidebar-link" style="color:#ef4444;">
+                    <span class="sidebar-icon">🚪</span>
+                    Log Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN ADMIN CONTENT -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="text-align:right;">
+                        <strong style="color:#fff; font-size:13.5px;"><asp:Literal ID="litAdminName" runat="server">Admin User</asp:Literal></strong>
+                        <div style="font-size:11.5px; color:#888;">Administrator</div>
+                    </div>
+                    <div style="width:36px; height:36px; border-radius:50%; background:#e50914; color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800;">
+                        <asp:Literal ID="litAdminAvatar" runat="server">A</asp:Literal>
+                    </div>
+                </div>
+            </header>
+
+            <asp:ContentPlaceHolder ID="AdminContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+    </form>
+</body>
+</html>
